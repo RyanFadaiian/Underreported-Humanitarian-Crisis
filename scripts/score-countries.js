@@ -12,19 +12,17 @@ const countriesWithSignals = countryIndex.countries.map((country) => ({
   ...country,
   ...signalsByIso3.get(country.iso3)
 }));
+
 function isFiniteValue(value) {
   return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 }
 
+const requiredInputs = ["conflictEvents", "humanitarianReports", "mediaMentions"];
 const scorableCountries = countriesWithSignals.filter((country) =>
-  ["conflictEvents", "civilianImpact", "humanitarianReports", "mediaMentions"].every(
-    (field) => isFiniteValue(country[field])
-  )
+  requiredInputs.every((field) => isFiniteValue(country[field]))
 );
 const countriesWithAnySignals = countriesWithSignals.filter((country) =>
-  ["conflictEvents", "civilianImpact", "humanitarianReports", "mediaMentions"].some(
-    (field) => isFiniteValue(country[field])
-  )
+  requiredInputs.some((field) => isFiniteValue(country[field]))
 );
 
 function maxOf(field) {
@@ -33,7 +31,6 @@ function maxOf(field) {
 
 const maxima = {
   conflictEvents: maxOf("conflictEvents"),
-  civilianImpact: maxOf("civilianImpact"),
   humanitarianReports: maxOf("humanitarianReports"),
   mediaMentions: maxOf("mediaMentions")
 };
@@ -64,27 +61,26 @@ const scoredCountries = countriesWithSignals
         underreportedScore: null,
         dataStatus: hasAnySignals ? "partial_crisis_signals" : "missing_crisis_signals",
         rankExplanation: hasAnySignals
-          ? "Some sourced inputs are connected, but this country needs conflict, civilian-impact, humanitarian, and media-attention inputs before it can be scored."
+          ? "Some sourced inputs are connected, but this country needs conflict, humanitarian, and media-attention inputs before it can be scored."
           : "No sourced crisis and media inputs have been connected for this country yet.",
         inputs: {
           conflictEvents: country.conflictEvents ?? null,
-          civilianImpact: country.civilianImpact ?? null,
           humanitarianReports: country.humanitarianReports ?? null,
           mediaMentions: country.mediaMentions ?? null
         },
+        conflictEventDetails: country.conflictEventDetails || [],
         sources: country.sources || []
       };
     }
 
     const conflictScore = normalize(country.conflictEvents, maxima.conflictEvents) * 100;
-    const civilianScore = normalize(country.civilianImpact, maxima.civilianImpact) * 100;
     const humanitarianScore = normalize(country.humanitarianReports, maxima.humanitarianReports) * 100;
     const mediaAttentionScore = Math.max(
       normalize(country.mediaMentions, maxima.mediaMentions) * 100,
       5
     );
 
-    const severityScore = conflictScore * 0.45 + civilianScore * 0.4 + humanitarianScore * 0.15;
+    const severityScore = conflictScore * 0.65 + humanitarianScore * 0.35;
     const underreportedScore = severityScore / mediaAttentionScore;
 
     return {
@@ -97,13 +93,13 @@ const scoredCountries = countriesWithSignals
       mediaAttentionScore: round(mediaAttentionScore),
       underreportedScore: round(underreportedScore),
       dataStatus: "scored",
-      rankExplanation: `${country.name} ranks higher when severity signals are high relative to media attention.`,
+      rankExplanation: `${country.name} ranks higher when conflict and humanitarian severity signals are high relative to media attention.`,
       inputs: {
         conflictEvents: country.conflictEvents,
-        civilianImpact: country.civilianImpact,
         humanitarianReports: country.humanitarianReports,
         mediaMentions: country.mediaMentions
       },
+      conflictEventDetails: country.conflictEventDetails || [],
       sources: country.sources || [],
       notes: country.notes || null
     };
@@ -131,13 +127,12 @@ const scoredCountries = countriesWithSignals
 const output = {
   generatedAt: new Date().toISOString(),
   methodology: {
-    warning: "Countries are real all-country coverage. Scores remain null until sourced crisis and media inputs are connected.",
+    warning: "Countries are real all-country coverage. Scores remain null until sourced conflict, humanitarian, and media inputs are connected.",
     windowDays: source.windowDays,
     formula: "underreportedScore = severityScore / mediaAttentionScore",
     severityWeights: {
-      conflictEvents: 0.45,
-      civilianImpact: 0.4,
-      humanitarianReports: 0.15
+      conflictEvents: 0.65,
+      humanitarianReports: 0.35
     },
     mediaAttentionFloor: 5
   },

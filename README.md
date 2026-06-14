@@ -14,10 +14,9 @@ The project now has real all-country coverage from an ISO country-code dataset:
 - `data/reliefweb-report-counts.json`: raw ReliefWeb country-count diagnostics, generated when ReliefWeb is fetched.
 - `data/country-scores.json`: generated output for the future globe.
 
-Each country can be scored once it has four sourced public-signal inputs:
+Each country can be scored once it has three sourced public-signal inputs:
 
 - `conflictEvents`: recent violent or conflict-related incidents.
-- `civilianImpact`: estimated civilian harm, displacement pressure, or humanitarian impact.
 - `humanitarianReports`: recent reports from humanitarian sources.
 - `mediaMentions`: recent media attention for the country/crisis topic.
 
@@ -26,6 +25,14 @@ The script normalizes those inputs, calculates a `severityScore`, then compares 
 ```text
 underreportedScore = severityScore / mediaAttentionScore
 ```
+
+Current severity model:
+
+```text
+severityScore = conflictEvents * 0.65 + humanitarianReports * 0.35
+```
+
+`civilianImpact` is intentionally excluded from the active score until there is a globally consistent source. It may return later as a separate layer rather than a hidden composite.
 
 This is not a claim of objective truth. It is a ranking signal that should always be shown with source notes, dates, and methodology.
 
@@ -80,6 +87,34 @@ $env:GDELT_DELAY_MS = "8000"
 node scripts/fetch-gdelt-media.js
 ```
 
+The GDELT fetcher includes country-name aliases for places where generic country labels can produce noisy queries, such as `COD -> Democratic Republic of the Congo`, `IRN -> Iran`, and `PSE -> Palestine`.
+
+## Fetch ACLED Conflict Events
+
+ACLED provides the conflict event signal. The script uses myACLED OAuth credentials from environment variables, requests recent conflict-relevant events, and writes `conflictEvents` into `data/crisis-signals.json`.
+
+The ACLED fetcher first looks back across recent available rows, detects the latest event date returned by ACLED for each country, then counts backward from that date. This avoids anchoring the event window to today's date when ACLED's accessible dataset is lagged.
+
+PowerShell:
+
+```powershell
+$env:ACLED_USERNAME = "your-myacled-email"
+$env:ACLED_PASSWORD = "your-myacled-password"
+node scripts/fetch-acled-conflict.js
+node scripts/score-countries.js
+node scripts/validate-data.js
+```
+
+By default it targets a small crisis-country set. To override:
+
+```powershell
+$env:ACLED_COUNTRIES = "SDN,COD,HTI,UKR,YEM,MMR"
+$env:ACLED_WINDOW_DAYS = "365"
+node scripts/fetch-acled-conflict.js
+```
+
+The globe inspector shows a collapsible conflict-events list when ACLED event details are available for the selected country.
+
 For a full-country run, expect it to take a while:
 
 ```powershell
@@ -92,6 +127,12 @@ node scripts/fetch-gdelt-media.js
 
 ```bash
 node scripts/build-data.js
+```
+
+Validate generated data:
+
+```bash
+node scripts/validate-data.js
 ```
 
 Or run the two steps separately:

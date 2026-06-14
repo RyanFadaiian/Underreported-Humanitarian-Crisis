@@ -11,7 +11,8 @@ const ui = {
   severityScore: document.querySelector("#severity-score"),
   mediaScore: document.querySelector("#media-score"),
   conflictEvents: document.querySelector("#conflict-events"),
-  civilianImpact: document.querySelector("#civilian-impact"),
+  conflictEventDetails: document.querySelector("#conflict-event-details"),
+  conflictEventsList: document.querySelector("#conflict-events-list"),
   humanitarianReports: document.querySelector("#humanitarian-reports"),
   mediaMentions: document.querySelector("#media-mentions"),
   explanation: document.querySelector("#explanation"),
@@ -96,14 +97,13 @@ function makeSampleScoreMap(countryScores, sampleSignals) {
   const scorable = countries
     .map((country) => ({ ...country, ...signalMap.get(country.iso3) }))
     .filter((country) =>
-      ["conflictEvents", "civilianImpact", "humanitarianReports", "mediaMentions"].every((field) =>
+      ["conflictEvents", "humanitarianReports", "mediaMentions"].every((field) =>
         isFiniteValue(country[field])
       )
     );
 
   const maxima = {
     conflictEvents: Math.max(...scorable.map((country) => Number(country.conflictEvents)), 1),
-    civilianImpact: Math.max(...scorable.map((country) => Number(country.civilianImpact)), 1),
     humanitarianReports: Math.max(...scorable.map((country) => Number(country.humanitarianReports)), 1),
     mediaMentions: Math.max(...scorable.map((country) => Number(country.mediaMentions)), 1)
   };
@@ -116,10 +116,9 @@ function makeSampleScoreMap(countryScores, sampleSignals) {
     }
 
     const conflictScore = normalize(signals.conflictEvents, maxima.conflictEvents) * 100;
-    const civilianScore = normalize(signals.civilianImpact, maxima.civilianImpact) * 100;
     const humanitarianScore = normalize(signals.humanitarianReports, maxima.humanitarianReports) * 100;
     const mediaAttentionScore = Math.max(normalize(signals.mediaMentions, maxima.mediaMentions) * 100, 5);
-    const severityScore = conflictScore * 0.45 + civilianScore * 0.4 + humanitarianScore * 0.15;
+    const severityScore = conflictScore * 0.65 + humanitarianScore * 0.35;
     const underreportedScore = severityScore / mediaAttentionScore;
 
     return {
@@ -132,7 +131,6 @@ function makeSampleScoreMap(countryScores, sampleSignals) {
       rankExplanation: `${country.name} is highlighted from sample prototype data.`,
       inputs: {
         conflictEvents: signals.conflictEvents,
-        civilianImpact: signals.civilianImpact,
         humanitarianReports: signals.humanitarianReports,
         mediaMentions: signals.mediaMentions
       },
@@ -243,23 +241,54 @@ function updateInspector(iso3) {
     ui.severityScore.textContent = "No score";
     ui.mediaScore.textContent = "No score";
     ui.conflictEvents.textContent = "Missing";
-    ui.civilianImpact.textContent = "Missing";
+    updateConflictEvents([]);
     ui.humanitarianReports.textContent = "Missing";
     ui.mediaMentions.textContent = "Missing";
     ui.explanation.textContent = "Countries remain neutral until sourced crisis and media inputs are connected.";
     return;
   }
 
-  ui.countryKicker.textContent = country.dataStatus?.replaceAll("_", " ") || "Country";
+  const dataStatus = country.dataStatus || "missing_crisis_signals";
+  ui.countryKicker.textContent = dataStatus.replaceAll("_", " ");
   ui.countryName.textContent = country.name;
   ui.underreportedScore.textContent = fmtScore(country.underreportedScore);
   ui.severityScore.textContent = fmtScore(country.severityScore);
   ui.mediaScore.textContent = fmtScore(country.mediaAttentionScore);
   ui.conflictEvents.textContent = fmt(country.inputs?.conflictEvents);
-  ui.civilianImpact.textContent = fmt(country.inputs?.civilianImpact);
+  updateConflictEvents(country.conflictEventDetails || []);
   ui.humanitarianReports.textContent = fmt(country.inputs?.humanitarianReports);
   ui.mediaMentions.textContent = fmt(country.inputs?.mediaMentions);
   ui.explanation.textContent = country.rankExplanation || "No explanation available yet.";
+}
+
+function updateConflictEvents(events) {
+  ui.conflictEventsList.textContent = "";
+  ui.conflictEventDetails.open = false;
+
+  if (!events || events.length === 0) {
+    ui.conflictEventDetails.hidden = true;
+    return;
+  }
+
+  ui.conflictEventDetails.hidden = false;
+
+  for (const event of events) {
+    const item = document.createElement("li");
+    const title = document.createElement("strong");
+    const meta = document.createElement("span");
+    const actors = document.createElement("span");
+
+    title.textContent = `${event.date} - ${event.type}${event.subType ? ` / ${event.subType}` : ""}`;
+    meta.textContent = [event.location, event.admin1, `fatalities: ${event.fatalities ?? 0}`].filter(Boolean).join(" | ");
+    actors.textContent = [event.actor1, event.actor2].filter(Boolean).join(" vs ");
+
+    item.append(title, meta);
+    if (actors.textContent) {
+      item.append(actors);
+    }
+
+    ui.conflictEventsList.append(item);
+  }
 }
 
 function updateRanking() {

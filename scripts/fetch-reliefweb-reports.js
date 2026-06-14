@@ -155,7 +155,6 @@ async function main() {
         iso3: country.iso3,
         name: country.name,
         conflictEvents: existing.conflictEvents ?? null,
-        civilianImpact: existing.civilianImpact ?? null,
         humanitarianReports: reliefWeb?.humanitarianReports ?? existing.humanitarianReports ?? null,
         mediaMentions: existing.mediaMentions ?? null,
         sources: [

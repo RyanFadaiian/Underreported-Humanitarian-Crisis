@@ -28,6 +28,33 @@ const crisisTerms = [
   "refugees"
 ];
 
+const gdeltCountryAliases = {
+  AFG: "Afghanistan",
+  BOL: "Bolivia",
+  BRN: "Brunei",
+  COD: "Democratic Republic of the Congo",
+  COG: "Republic of the Congo",
+  CIV: "Cote d'Ivoire",
+  CZE: "Czechia",
+  IRN: "Iran",
+  KOR: "South Korea",
+  LAO: "Laos",
+  MDA: "Moldova",
+  MMR: "Myanmar",
+  PRK: "North Korea",
+  PSE: "Palestine",
+  RUS: "Russia",
+  SDN: "Sudan",
+  SWZ: "Eswatini",
+  SYR: "Syria",
+  TZA: "Tanzania",
+  TUR: "Turkey",
+  UKR: "Ukraine",
+  VEN: "Venezuela",
+  VNM: "Vietnam",
+  YEM: "Yemen"
+};
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -44,6 +71,10 @@ function dateDaysAgo(daysAgo, endOfDay = false) {
 }
 
 function countryQueryName(country) {
+  if (gdeltCountryAliases[country.iso3]) {
+    return gdeltCountryAliases[country.iso3];
+  }
+
   return country.name.includes(",") ? country.officialName || country.name : country.name;
 }
 
@@ -75,7 +106,6 @@ function mergeMediaCounts(currentSignals, countryIndex, countsByIso3) {
         iso3: country.iso3,
         name: country.name,
         conflictEvents: existing.conflictEvents ?? null,
-        civilianImpact: existing.civilianImpact ?? null,
         humanitarianReports: existing.humanitarianReports ?? null,
         mediaMentions: gdelt?.mediaMentions ?? existing.mediaMentions ?? null,
         sources: [
