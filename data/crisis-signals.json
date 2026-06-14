@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-06-14T14:27:25.749Z",
+  "generatedFrom": "GDELT DOC 2.0 TimelineVolRaw crisis-related country queries",
+  "windowDays": 30,
+  "countries": [
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "conflictEvents": null,
+      "civilianImpact": null,
+      "humanitarianReports": null,
+      "mediaMentions": 6766,
+      "sources": [
+        {
+          "name": "GDELT",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+          "field": "mediaMentions",
+          "dateFrom": "2026-05-15T00:00:00.000Z",
+          "dateTo": "2026-06-14T23:59:59.000Z",
+          "query": "\"Afghanistan\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)"
+        }
+      ]
+    },
+    {
+      "iso3": "COD",
+      "name": "Congo - Kinshasa",
+      "conflictEvents": null,
+      "civilianImpact": null,
+      "humanitarianReports": null,
+      "mediaMentions": 157323,
+      "sources": [
+        {
+          "name": "GDELT",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+          "field": "mediaMentions",
+          "dateFrom": "2026-05-15T00:00:00.000Z",
+          "dateTo": "2026-06-14T23:59:59.000Z",
+          "query": "\"Congo - Kinshasa\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)"
+        }
+      ]
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "conflictEvents": null,
+      "civilianImpact": null,
+      "humanitarianReports": null,
+      "mediaMentions": 1935,
+      "sources": [
+        {
+          "name": "GDELT",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+          "field": "mediaMentions",
+          "dateFrom": "2026-05-15T00:00:00.000Z",
+          "dateTo": "2026-06-14T23:59:59.000Z",
+          "query": "\"Haiti\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)"
+        }
+      ]
+    },
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "conflictEvents": null,
+      "civilianImpact": null,
+      "humanitarianReports": null,
+      "mediaMentions": 7364,
+      "sources": [
+        {
+          "name": "GDELT",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+          "field": "mediaMentions",
+          "dateFrom": "2026-05-15T00:00:00.000Z",
+          "dateTo": "2026-06-14T23:59:59.000Z",
+          "query": "\"Sudan\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)"
+        }
+      ]
+    }
+  ]
+}

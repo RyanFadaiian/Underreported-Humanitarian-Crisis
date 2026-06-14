@@ -1,0 +1,60 @@
+{
+  "generatedFrom": "sample data for prototype only",
+  "windowDays": 90,
+  "countries": [
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "conflictEvents": 910,
+      "civilianImpact": 96,
+      "humanitarianReports": 184,
+      "mediaMentions": 520,
+      "notes": "High humanitarian severity sample value."
+    },
+    {
+      "iso3": "COD",
+      "name": "Democratic Republic of the Congo",
+      "conflictEvents": 740,
+      "civilianImpact": 88,
+      "humanitarianReports": 121,
+      "mediaMentions": 210,
+      "notes": "High crisis signal with comparatively lower sample media attention."
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "conflictEvents": 420,
+      "civilianImpact": 78,
+      "humanitarianReports": 98,
+      "mediaMentions": 260,
+      "notes": "Severe instability and humanitarian need sample value."
+    },
+    {
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "conflictEvents": 1200,
+      "civilianImpact": 84,
+      "humanitarianReports": 160,
+      "mediaMentions": 1800,
+      "notes": "High crisis signal with high sample media attention."
+    },
+    {
+      "iso3": "YEM",
+      "name": "Yemen",
+      "conflictEvents": 330,
+      "civilianImpact": 82,
+      "humanitarianReports": 142,
+      "mediaMentions": 180,
+      "notes": "Long-running crisis sample value."
+    },
+    {
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "conflictEvents": 680,
+      "civilianImpact": 85,
+      "humanitarianReports": 106,
+      "mediaMentions": 240,
+      "notes": "High crisis signal with lower sample media attention."
+    }
+  ]
+}

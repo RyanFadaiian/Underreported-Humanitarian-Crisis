@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Underreported Crisis Globe</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="globe-stage" aria-label="Interactive country globe">
+        <canvas id="globe" aria-label="World globe"></canvas>
+        <div class="topbar">
+          <div>
+            <h1>Underreported Crisis Globe</h1>
+            <p id="status-line">Loading country data</p>
+          </div>
+          <div class="segmented" aria-label="Data mode">
+            <button id="live-mode" class="active" type="button">Live</button>
+            <button id="sample-mode" type="button">Sample</button>
+          </div>
+        </div>
+        <div class="legend" aria-label="Score legend">
+          <span>Lower signal</span>
+          <div class="legend-ramp"></div>
+          <span>Higher signal</span>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Country details">
+        <div class="country-header">
+          <p id="country-kicker">Country</p>
+          <h2 id="country-name">Select a country</h2>
+        </div>
+
+        <dl class="metrics">
+          <div>
+            <dt>Underreported</dt>
+            <dd id="underreported-score">No score</dd>
+          </div>
+          <div>
+            <dt>Severity</dt>
+            <dd id="severity-score">No score</dd>
+          </div>
+          <div>
+            <dt>Media</dt>
+            <dd id="media-score">No score</dd>
+          </div>
+        </dl>
+
+        <div class="signals">
+          <h3>Signals</h3>
+          <div class="signal-row">
+            <span>Conflict events</span>
+            <strong id="conflict-events">Missing</strong>
+          </div>
+          <div class="signal-row">
+            <span>Civilian impact</span>
+            <strong id="civilian-impact">Missing</strong>
+          </div>
+          <div class="signal-row">
+            <span>Humanitarian reports</span>
+            <strong id="humanitarian-reports">Missing</strong>
+          </div>
+          <div class="signal-row">
+            <span>Media mentions</span>
+            <strong id="media-mentions">Missing</strong>
+          </div>
+        </div>
+
+        <p id="explanation" class="explanation">Countries remain neutral until sourced crisis and media inputs are connected.</p>
+
+        <div class="rank-list">
+          <h3>Current Ranking</h3>
+          <ol id="ranking"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="vendor/d3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

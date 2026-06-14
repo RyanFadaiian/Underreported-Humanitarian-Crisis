@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-06-14T14:27:25.749Z",
+  "source": "GDELT DOC 2.0",
+  "windowDays": 30,
+  "countryLimit": 6,
+  "delayMs": 10000,
+  "retryCount": 2,
+  "retryDelayMs": 20000,
+  "selectedCountries": [
+    "SDN",
+    "COD",
+    "HTI",
+    "UKR",
+    "YEM",
+    "MMR"
+  ],
+  "matchedCountryCount": 2,
+  "errorCount": 4,
+  "errors": [
+    {
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "message": "GDELT 429 for MMR: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.\n\n"
+    },
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "message": "GDELT 429 for SDN: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.\n\n"
+    },
+    {
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "message": "GDELT 429 for UKR: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.\n\n"
+    },
+    {
+      "iso3": "YEM",
+      "name": "Yemen",
+      "message": "GDELT 429 for YEM: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries.\n\n"
+    }
+  ],
+  "counts": [
+    {
+      "iso3": "COD",
+      "name": "Congo - Kinshasa",
+      "mediaMentions": 157323,
+      "query": "\"Congo - Kinshasa\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)",
+      "dateFrom": "2026-05-15T00:00:00.000Z",
+      "dateTo": "2026-06-14T23:59:59.000Z"
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "mediaMentions": 1935,
+      "query": "\"Haiti\" (conflict OR war OR crisis OR violence OR humanitarian OR displacement OR famine OR refugees)",
+      "dateFrom": "2026-05-15T00:00:00.000Z",
+      "dateTo": "2026-06-14T23:59:59.000Z"
+    }
+  ]
+}
